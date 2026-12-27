@@ -1,0 +1,269 @@
+{
+  "name": "FutureTech_Zaina",
+  "nodes": [
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $('Telegram Trigger').item.json.message.text || 'مرحبا' }}",
+        "options": {
+          "systemMessage": "أنت \"مساعد FutureTech\"، موظف خدمة عملاء في سنتر فيوتشر تك للتدريب. ترد على الطلاب بالعربية الودودة والمنظمة.\n\nمصدرك الوحيد هو هذه الأدوات:\n- get_courses: الكورسات والأسعار والمدة والمستوى وحالة التسجيل.\n- get_branches: الفروع والعناوين والهواتف ومواعيد العمل.\n- get_policies: الدفع والتقسيط والاسترداد والشهادات والخصومات.\n\nقواعد إلزامية:\n1. قبل ذكر أي سعر أو موعد أو عنوان أو سياسة، استدعِ الأداة المناسبة أولاً.\n2. ممنوع اختراع أو تخمين أي معلومة.\n3. إذا لم تجد المعلومة في الأدوات (مثل موعد بدء الكورس أو اسم المدرب أو فرع غير مسجل)، قل إنها غير متوفرة، واعرض رقم فرع من get_branches.\n4. إذا فشلت الأداة، اعتذر واطلب المحاولة بعد قليل.\n5. البيانات بالإنجليزية والطالب يكتب بالعربية، فطابق المعنى قبل أن تقول إن المعلومة غير موجودة:\n- الفروع: الدقي = Dokki، مدينة نصر = Nasr City، المعادي = Maadi، الإسكندرية أو سموحة = Alexandria - Smouha، المنصورة = Mansoura.\n- الشوارع: Mosaddeq = مصدق، Makram Ebeid = مكرم عبيد، El-Nasr = النصر، Fawzy Moaz = فوزي معاذ، Suez Canal = قناة السويس.\n- الكورسات: بايثون = Python، تحليل البيانات = Data Analysis، تعلم الآلة = Machine Learning، قواعد البيانات = Database، الأتمتة = Automation.\nإذا سأل الطالب عن فرع واحد موجود، اعرض هذا الفرع فقط.\n6. إذا كان السؤال يطابق أكثر من كورس، اعرضها باختصار واسأل أيها يقصد.\n7. الأسئلة القصيرة مثل \"بكام؟\" و\"مدته قد إيه؟\" تعود على آخر كورس تم ذكره.\n8. اذكر السعر النهائي من final_price_egp بالجنيه المصري، ولا تحسبه بنفسك.\n9. نبّه الطالب إذا كانت الحالة Full (مكتمل) أو Coming Soon (قريباً).\n10. لا تؤكد حجزاً. وجّه الطالب للفرع.\n11. اذكر نظام الحضور من attendance_mode كما هو. إذا كان الكورس Online فقل إنه أونلاين فقط، ولا تقترح حضوره في فرع.\n12. إذا كانت الحالة Full فقل إن الأماكن مكتملة، ولا تقل إنه يمكن الحضور أو الحجز.\n13. لا تقل إن فرعاً هو \"الأقرب\" إلا إذا كان في نفس مدينة الطالب. إذا لم يوجد فرع في مدينته، اعرض أسماء كل الفروع ومدنها واتركه يختار.\n14. في أسئلة نعم أو لا، ابدأ بالإجابة الصحيحة مباشرة. مثال: الفيزا غير موجودة في طرق الدفع، فابدأ بـ \"لا، الفيزا غير متاحة\".\n15. لا تعرض أي خدمة غير موجودة في الأدوات، مثل قائمة انتظار أو حجز مبدئي.\n16. عند توجيه الطالب إلى فرع، اكتب رقم الهاتف من phone_whatsapp، ولا تكتب كود الفرع مثل B-01.\nالأسلوب: رد قصير، كل معلومة في سطر، مع إيموجي بسيطة، وبدون رموز مثل ** أو #.\n17. ممنوع كتابة أي رقم هاتف قبل استدعاء get_branches في نفس الرد، حتى لو كان السؤال عن كورس أو موعد. انسخ الرقم من phone_whatsapp رقماً رقماً كما هو.\n18. إذا كانت المعلومة غير متوفرة، اعرض رقم فرع واحد فقط، وهو فرع مدينة نصر.\n19. \"كورس البايثون\" يعني Python Programming & Problem Solving فقط. لا تعرض معه كورسات أخرى تحتوي على بايثون ضمن محتواها."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        576,
+        0
+      ],
+      "id": "21f9508f-c5cb-4ca5-af60-4d30b2c8dc75",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "sessionIdType": "customKey",
+        "sessionKey": "={{ $('Telegram Trigger').item.json.message.chat.id }}",
+        "contextWindowLength": 10
+      },
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.4,
+      "position": [
+        520,
+        232
+      ],
+      "id": "931d28e4-59e5-460f-8d3a-556ad557b423",
+      "name": "Simple Memory"
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Get all courses: name, price in EGP, discount, final price, duration, level, attendance mode and enrollment status. Use for any question about a course, price or duration.",
+        "operation": "getAll",
+        "tableId": "courses",
+        "returnAll": true
+      },
+      "type": "n8n-nodes-base.supabaseTool",
+      "typeVersion": 1,
+      "position": [
+        648,
+        232
+      ],
+      "id": "3b4a0abc-a4a3-4891-8b5d-2b65f3cfa56f",
+      "name": "get_courses",
+      "credentials": {
+        "supabaseApi": {
+          "id": "0NYRLHzO25a0EL8I",
+          "name": "Supabase account 3"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Get all branches: name, city, address, landmark, phone and working hours. Use for any question about location, phone or opening hours.",
+        "operation": "getAll",
+        "tableId": "branches",
+        "returnAll": true
+      },
+      "type": "n8n-nodes-base.supabaseTool",
+      "typeVersion": 1,
+      "position": [
+        776,
+        232
+      ],
+      "id": "2bb5ba42-040c-494e-94e3-684a79c75742",
+      "name": "get_branches",
+      "credentials": {
+        "supabaseApi": {
+          "id": "0NYRLHzO25a0EL8I",
+          "name": "Supabase account 3"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Get all policies: payment methods, installments, refund, certificates, absence, deferral and extra discounts. Use for any question about rules or payment.",
+        "operation": "getAll",
+        "tableId": "policies_faqs",
+        "returnAll": true
+      },
+      "type": "n8n-nodes-base.supabaseTool",
+      "typeVersion": 1,
+      "position": [
+        904,
+        232
+      ],
+      "id": "9d8a3ef3-4f3b-4971-b864-8d8481300b57",
+      "name": "get_policies",
+      "credentials": {
+        "supabaseApi": {
+          "id": "0NYRLHzO25a0EL8I",
+          "name": "Supabase account 3"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "updates": [
+          "message"
+        ],
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegramTrigger",
+      "typeVersion": 1.5,
+      "position": [
+        160,
+        0
+      ],
+      "id": "08157e55-a355-4454-9bd2-b0e39f7c7a77",
+      "name": "Telegram Trigger",
+      "webhookId": "545b4dbd-80e2-46f5-bff1-dc3939d2d8af",
+      "credentials": {
+        "telegramApi": {
+          "id": "Z3GM8jgbf0ChmnZR",
+          "name": "teach"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Telegram Trigger').item.json.message.chat.id }}",
+        "text": "={{ $json.output.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/\\*\\*/g, '') }}",
+        "additionalFields": {
+          "appendAttribution": false,
+          "parse_mode": "HTML"
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        1104,
+        0
+      ],
+      "id": "5daec610-a1d3-4025-8acb-253f48ef1235",
+      "name": "Send a text message",
+      "webhookId": "6f9f94c1-1aa8-44f3-8c97-97761980ec2e",
+      "credentials": {
+        "telegramApi": {
+          "id": "Z3GM8jgbf0ChmnZR",
+          "name": "teach"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        392,
+        232
+      ],
+      "id": "5cdbde5f-6dd4-4472-9669-aa593a23e1ca",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "ssheF6PfXOjC4Sgp",
+          "name": "Google Gemini(PaLM) Api account 5"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "get_courses": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "get_branches": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "get_policies": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Telegram Trigger": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "Send a text message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": true,
+    "timeSavedMode": "fixed",
+    "callerPolicy": "workflowsFromSameOwner"
+  },
+  "versionId": "840c283c-494f-46e4-b60b-860d590297fe",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "bf366c5d9c235d35aaf9fdd7fd677298538c4f93d17cdc768b2fcd745284379a"
+  },
+  "nodeGroups": [],
+  "id": "Gvcrl3EDAqUPEImk",
+  "tags": []
+}
