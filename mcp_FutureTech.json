@@ -1,0 +1,135 @@
+{
+  "name": "mcp_FutureTech",
+  "nodes": [
+    {
+      "parameters": {
+        "path": "mcp_FutureTech"
+      },
+      "type": "@n8n/n8n-nodes-langchain.mcpTrigger",
+      "typeVersion": 2.1,
+      "position": [
+        64,
+        0
+      ],
+      "id": "2efbe56f-76ee-4083-9443-4453765664fe",
+      "name": "MCP Server Trigger",
+      "webhookId": "1f10aa1e-0d3a-4622-a761-129969dc2a9b"
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Create a row in SupabaseGet all courses: name, price in EGP, discount, final price, duration, level, attendance mode and enrollment status. Use for any question about a course, price or duration.",
+        "operation": "getAll",
+        "tableId": "courses"
+      },
+      "type": "n8n-nodes-base.supabaseTool",
+      "typeVersion": 1,
+      "position": [
+        16,
+        240
+      ],
+      "id": "9f7fc6a8-953b-4625-b1b8-1a8c46802301",
+      "name": "get_courses",
+      "credentials": {
+        "supabaseApi": {
+          "id": "0NYRLHzO25a0EL8I",
+          "name": "Supabase account 3"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Get all branches: name, city, address, landmark, phone and working hours. Use for any question about location, phone or opening hours.",
+        "operation": "getAll",
+        "tableId": "branches"
+      },
+      "type": "n8n-nodes-base.supabaseTool",
+      "typeVersion": 1,
+      "position": [
+        144,
+        240
+      ],
+      "id": "816362da-e43c-42b2-a5dc-101667715b4e",
+      "name": "get_branches",
+      "credentials": {
+        "supabaseApi": {
+          "id": "0NYRLHzO25a0EL8I",
+          "name": "Supabase account 3"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Get all policies: payment methods, installments, refund, certificates, absence, deferral and extra discounts. Use for any question about rules or payment.",
+        "operation": "getAll",
+        "tableId": "policies_faqs"
+      },
+      "type": "n8n-nodes-base.supabaseTool",
+      "typeVersion": 1,
+      "position": [
+        272,
+        240
+      ],
+      "id": "73e9e65f-48be-4fbd-aab1-558c50c1fbca",
+      "name": "get_policies",
+      "credentials": {
+        "supabaseApi": {
+          "id": "0NYRLHzO25a0EL8I",
+          "name": "Supabase account 3"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "get_courses": {
+      "ai_tool": [
+        [
+          {
+            "node": "MCP Server Trigger",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "get_branches": {
+      "ai_tool": [
+        [
+          {
+            "node": "MCP Server Trigger",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "get_policies": {
+      "ai_tool": [
+        [
+          {
+            "node": "MCP Server Trigger",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": true
+  },
+  "versionId": "1cf3d82d-180b-41c5-a9e7-e8a8c7ec1c29",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "bf366c5d9c235d35aaf9fdd7fd677298538c4f93d17cdc768b2fcd745284379a"
+  },
+  "nodeGroups": [],
+  "id": "rN1fEJu7CpEjA962",
+  "tags": []
+}
