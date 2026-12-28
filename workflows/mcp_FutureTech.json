@@ -18,7 +18,7 @@
     {
       "parameters": {
         "descriptionType": "manual",
-        "toolDescription": "Create a row in SupabaseGet all courses: name, price in EGP, discount, final price, duration, level, attendance mode and enrollment status. Use for any question about a course, price or duration.",
+        "toolDescription": "Get all courses: name, price in EGP, discount, final price, duration, level, attendance mode and enrollment status. Use for any question about a course, price or duration.",
         "operation": "getAll",
         "tableId": "courses"
       },
